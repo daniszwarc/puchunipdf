@@ -152,3 +152,14 @@ The first image build is slower and the image larger because it installs Tessera
 - Scanned pages are OCR'd (Tesseract via PyMuPDF, Spanish/French/English). Indexing runs in the background; the UI polls and shows progress, and chat unlocks when the document is ready.
 - A restart during indexing marks that document as failed ("interrupted, upload again").
 - Scanned pages stored with `/Rotate 270` get no OCR text with the PyMuPDF version in the image (`get_textpage_ocr` returns nothing for them, while Tesseract on the displayed page reads them fine), so they have neither text nor highlights. Upright, 90° and 180° scans work.
+
+## How this was built
+
+Most of the code was written by Claude Code. My part:
+
+- I wrote each feature as a brief with Goal, Success Criteria, Scope and Context, and asked for a plan before any code.
+- I reviewed the plan and then the diff before every commit, and rejected options I did not want (for example, the cross-language partial-match name check described above).
+- I told it which files it could not touch, and I commit with explicit file names, never `git add .`.
+- I deploy by hand, then test on real documents with my partner. Problems she finds become the next brief: the name check false alarms and the missing table of contents both came from her use.
+
+The plan and diff reviews were done in a separate Claude chat, not by me alone.
