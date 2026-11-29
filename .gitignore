@@ -5,3 +5,5 @@ __pycache__/
 .env.bak
 .env.local
 .env.prod
+.claude/
+.DS_Store
